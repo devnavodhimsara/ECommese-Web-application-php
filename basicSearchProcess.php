@@ -1,7 +1,8 @@
 <?php
 include "db/connections.php";
 
-$txt = isset($_POST["t"]) ? $_POST["t"] : ''; // Safe handling of POST data
+Database::setUpConnection();
+$txt = isset($_POST["t"]) ? Database::$connection->real_escape_string($_POST["t"]) : ''; // Safe handling of POST data
 
 $query = "SELECT * FROM `products` ";
 
@@ -16,7 +17,7 @@ if (!empty($txt)) {
 
         <?php
 
-        $pageno = isset($_POST["page"]) && $_POST["page"] != "0" ? $_POST["page"] : 1;
+        $pageno = isset($_POST["page"]) && $_POST["page"] != "0" ? max(1, (int) $_POST["page"]) : 1;
 
         $product_rs = Database::search($query);
         $product_num = $product_rs->num_rows;
